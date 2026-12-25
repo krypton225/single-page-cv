@@ -5,10 +5,15 @@ const PageCreation = (function () {
         const parentElement = elementToInject;
 
         const header = createHeader(personObject);
+        const info = createPersonInfo(personObject);
         const skills = createSkills(personObject);
         const education = createEducation(personObject);
         const experience = createExperience(personObject);
         const acrossInternet = createAcrossInternet(personObject);
+
+        header.append(
+            info,
+        );
 
         parentElement.append(
             header,
@@ -23,26 +28,30 @@ const PageCreation = (function () {
         const headerContainer = CVBuilder.createContainerDOM(`header u-my-1`, `header`);
         const fullName = CVBuilder.createPersonNameDOM(`${personObject?.name?.first} ${personObject?.name?.last}`);
         const job = CVBuilder.createPersonJobDOM(personObject?.job);
-        const list1 = CVBuilder.createListDOM(`first-list`);
-        const street = CVBuilder.createItemDOM(`street`, `${personObject?.address?.street.number} ${personObject?.address?.street.name}`);
-        const cityAndSt = CVBuilder.createItemDOM(`city-and-st`, `${personObject?.address?.city} ${personObject?.address?.state.number}`);
-        const phone = CVBuilder.createItemDOM(`phone`, personObject?.phoneNumber);
-        const email = CVBuilder.createItemDOM(`email`, personObject?.email);
-
-        list1.append(
-            street,
-            cityAndSt,
-            phone,
-            email,
-        );
 
         headerContainer.append(
             fullName,
             job,
-            list1,
         );
 
         return headerContainer;
+    }
+
+    function createPersonInfo(mainObject) {
+        const list = CVBuilder.createListDOM(`first-list`);
+        const street = CVBuilder.createItemDOM(`street`, `${mainObject?.address?.street.number} ${mainObject?.address?.street.name}`);
+        const cityAndState = CVBuilder.createItemDOM(`city-and-st`, `${mainObject?.address?.city} ${mainObject?.address?.state.number}`);
+        const phone = CVBuilder.createItemDOM(`phone`, mainObject?.phoneNumber);
+        const email = CVBuilder.createItemDOM(`email`, mainObject?.email);
+
+        list.append(
+            street,
+            cityAndState,
+            phone,
+            email,
+        );
+
+        return list;
     }
 
     function createSkills(personObject) {
