@@ -26,25 +26,24 @@ const PageCreation = (function () {
 
     function createHeader(personObject) {
         const headerContainer = CVBuilder.createContainerDOM(`header u-my-1`, `header`);
-        const fullName = CVBuilder.createPersonNameDOM(`${personObject?.name?.first} ${personObject?.name?.last}`);
-        const job = CVBuilder.createPersonJobDOM(personObject?.job);
-
-        headerContainer.append(
-            fullName,
-            job,
-        );
 
         return headerContainer;
     }
 
     function createPersonInfo(mainObject) {
+        const fullName = CVBuilder.createPersonNameDOM(`${mainObject?.name?.first} ${mainObject?.name?.last}`);
+        const job = CVBuilder.createPersonJobDOM(mainObject?.job);
+
         const list = CVBuilder.createListDOM(`first-list`);
+
         const street = CVBuilder.createItemDOM(`street`, `${mainObject?.address?.street.number} ${mainObject?.address?.street.name}`);
         const cityAndState = CVBuilder.createItemDOM(`city-and-st`, `${mainObject?.address?.city} ${mainObject?.address?.state.number}`);
         const phone = CVBuilder.createItemDOM(`phone`, mainObject?.phoneNumber);
         const email = CVBuilder.createItemDOM(`email`, mainObject?.email);
 
         list.append(
+            fullName,
+            job,
             street,
             cityAndState,
             phone,
