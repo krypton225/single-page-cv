@@ -109,7 +109,7 @@ const PageCreation = (function () {
         return container;
     }
 
-    function createExperience(person) {
+    function createExperience() {
         const container = CVBuilder.createContainerDOM(`experience u-my-1`, `experience`);
         const titleFirstLevel = CVBuilder.createSectionTitle(`experience`, `person-experience`, `title-level-1`);
 
