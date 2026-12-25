@@ -68,24 +68,27 @@ const PageCreation = (function () {
         return skillsContainer;
     }
 
-    function createEducation(mainObject) {
-        const educationContainer = CVBuilder.createContainerDOM(`education u-my-1`, `education`);
-        const educationTitle = CVBuilder.createSectionTitle(`education`, `person-education`, `title-level-1`);
-        const educationSubTitle = CVBuilder.createSectionTitle(`education`, `person-school-name`, `title-level-2`);
-        const educationDuration = document.createElement(`p`);
-        const educationActivities = document.createElement(`p`);
-        educationDuration.textContent = `${mainObject?.education?.duration?.from} to ${mainObject?.education?.duration?.to}`;
-        educationSubTitle.textContent = `${mainObject?.education?.school?.name}, ${mainObject?.education?.school?.location} - ${mainObject?.education?.school?.degree}`;
-        educationActivities.textContent = CVBuilder.addSeparatedItems(mainObject?.education?.activities);
+    function createEducation(person) {
+        const education = person?.education;
 
-        educationContainer.append(
-            educationTitle,
-            educationSubTitle,
-            educationDuration,
-            educationActivities,
+        const container = CVBuilder.createContainerDOM(`education u-my-1`, `education`);
+        const title = CVBuilder.createSectionTitle(`education`, `person-education`, `title-level-1`);
+        const subTitle = CVBuilder.createSectionTitle(`education`, `person-school-name`, `title-level-2`);
+        const duration = document.createElement(`p`);
+        const activities = document.createElement(`p`);
+
+        duration.textContent = `${education?.duration?.from} to ${education?.duration?.to}`;
+        subTitle.textContent = `${education?.school?.name}, ${education?.school?.location} - ${education?.school?.degree}`;
+        activities.textContent = CVBuilder.addSeparatedItems(education?.activities);
+
+        container.append(
+            title,
+            subTitle,
+            duration,
+            activities,
         );
 
-        return educationContainer;
+        return container;
     }
 
     function createExperience(mainObject) {
