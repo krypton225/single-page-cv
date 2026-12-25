@@ -8,7 +8,8 @@ const PageCreation = (function () {
         const info = createPersonInfo(personObject);
         const skills = createSkills(personObject);
         const education = createEducation(personObject);
-        const experience = createExperience(personObject);
+        const experienceContainer = createExperience(personObject);
+        const experienceWithAllItems = createExperienceItems(personObject, experienceContainer);
         const acrossInternet = createAcrossInternet(personObject);
 
         header.append(
@@ -19,7 +20,7 @@ const PageCreation = (function () {
             header,
             skills,
             education,
-            experience,
+            experienceWithAllItems,
             acrossInternet,
         );
     }
@@ -58,7 +59,7 @@ const PageCreation = (function () {
         const container = CVBuilder.createContainerDOM(`skills u-my-1`, `skills`);
         const title = CVBuilder.createSectionTitle(`skills`, `person-skills-title`, `title-level-1`);
         const arrayOfSkills = document.createElement(`p`);
-        
+
         arrayOfSkills.textContent = CVBuilder.addSeparatedItems(person?.skills);
 
         container.append(
@@ -98,8 +99,14 @@ const PageCreation = (function () {
 
         container.append(titleFirstLevel);
 
-        for (let i = 0; i < person.experience.length; i++) {
-            const current = person?.experience[i];
+        return container;
+    }
+
+    function createExperienceItems(person, container) {
+        const experience = person?.experience;
+
+        for (let i = 0; i < experience.length; i++) {
+            const current = experience[i];
 
             const titleSecondLevel = CVBuilder.createSectionTitle(`${current?.name}, ${current?.location} - ${current?.jobTitle}`, `experience-${i}`, `title-level-2`);
 
