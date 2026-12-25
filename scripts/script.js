@@ -30,16 +30,17 @@ const PageCreation = (function () {
         return headerContainer;
     }
 
-    function createPersonInfo(mainObject) {
-        const fullName = CVBuilder.createPersonNameDOM(`${mainObject?.name?.first} ${mainObject?.name?.last}`);
-        const job = CVBuilder.createPersonJobDOM(mainObject?.job);
+    function createPersonInfo(person) {
+        const fullName = CVBuilder.createPersonNameDOM(`${person?.name?.first} ${person?.name?.last}`);
+        const job = CVBuilder.createPersonJobDOM(person?.job);
 
         const list = CVBuilder.createListDOM(`first-list`);
+        const address = person?.address;
 
-        const street = CVBuilder.createItemDOM(`street`, `${mainObject?.address?.street.number} ${mainObject?.address?.street.name}`);
-        const cityAndState = CVBuilder.createItemDOM(`city-and-st`, `${mainObject?.address?.city} ${mainObject?.address?.state.number}`);
-        const phone = CVBuilder.createItemDOM(`phone`, mainObject?.phoneNumber);
-        const email = CVBuilder.createItemDOM(`email`, mainObject?.email);
+        const street = CVBuilder.createItemDOM(`street`, `${address?.street.number} ${address?.street.name}`);
+        const cityAndState = CVBuilder.createItemDOM(`city-and-st`, `${address?.city} ${address?.state.number}`);
+        const phone = CVBuilder.createItemDOM(`phone`, person?.phoneNumber);
+        const email = CVBuilder.createItemDOM(`email`, person?.email);
 
         list.append(
             fullName,
