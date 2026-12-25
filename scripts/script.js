@@ -16,11 +16,16 @@ const PageCreation = (function () {
         const experienceContainer = createExperience(personObject);
         const experienceWithAllItems = createExperienceItems(personObject, experienceContainer);
 
-        const acrossInternet = createAcrossInternet(personObject);
+        const acrossInternetContainer = createAcrossInternetContainer(personObject);
+        const acrossInternetItems = createAcrossInternetLinks(personObject);
 
         header.append(
             ...baseInfo,
             addressContainer,
+        );
+
+        acrossInternetContainer.append(
+            acrossInternetItems,
         );
 
         parentElement.append(
@@ -28,8 +33,10 @@ const PageCreation = (function () {
             skills,
             education,
             experienceWithAllItems,
-            acrossInternet,
+            acrossInternetContainer,
         );
+
+        return parentElement;
     }
 
     function createHeader() {
@@ -140,34 +147,39 @@ const PageCreation = (function () {
         return container;
     }
 
-    function createAcrossInternet(mainObject) {
-        const acrossInternetContainer = CVBuilder.createContainerDOM(`across-internet u-my-1`, `across-internet`);
-        const acrossInternetTitle = CVBuilder.createSectionTitle(`Across Internet`, `across-internet-title`, `title-level-1`);
+    function createAcrossInternetContainer() {
+        const container = CVBuilder.createContainerDOM(`across-internet u-my-1`, `across-internet`);
+        const title = CVBuilder.createSectionTitle(`Across Internet`, `across-internet-title`, `title-level-1`);
 
-        const allSocialLinks = document.createElement(`p`);
+        container.append(
+            title,
+        );
 
-        for (let i = 0; i < mainObject.social.length; i++) {
-            const current = mainObject.social[i];
+        return container;
+    }
+
+    function createAcrossInternetLinks(person) {
+        const linksContainer = document.createElement(`p`);
+
+        const social = person?.social;
+
+        for (let i = 0; i < social.length; i++) {
+            const current = social[i];
             const link = document.createElement(`a`);
 
             link.href = current.url;
             link.textContent = current.name;
 
-            allSocialLinks.insertAdjacentElement(`afterbegin`, link);
+            linksContainer.insertAdjacentElement(`afterbegin`, link);
 
             if (i > 0) {
                 continue;
             }
 
-            allSocialLinks.insertAdjacentText(`afterbegin`, ` - `);
+            linksContainer.insertAdjacentText(`afterbegin`, ` - `);
         }
 
-        acrossInternetContainer.append(
-            acrossInternetTitle,
-            allSocialLinks,
-        );
-
-        return acrossInternetContainer;
+        return linksContainer;
     }
 
     return {
