@@ -5,7 +5,8 @@ const PageCreation = (function () {
         const parentElement = elementToInject;
 
         const header = createHeader(personObject);
-        const info = createPersonInfo(personObject);
+        const info = createInfo(personObject);
+        const infoContainer = createAddressInfo(personObject, info);
         const skills = createSkills(personObject);
         const education = createEducation(personObject);
         const experienceContainer = createExperience(personObject);
@@ -13,7 +14,7 @@ const PageCreation = (function () {
         const acrossInternet = createAcrossInternet(personObject);
 
         header.append(
-            info,
+            infoContainer,
         );
 
         parentElement.append(
@@ -31,11 +32,21 @@ const PageCreation = (function () {
         return headerContainer;
     }
 
-    function createPersonInfo(person) {
+    function createInfo(person) {
         const fullName = CVBuilder.createPersonNameDOM(`${person?.name?.first} ${person?.name?.last}`);
         const job = CVBuilder.createPersonJobDOM(person?.job);
 
         const list = CVBuilder.createListDOM(`first-list`);
+
+        list.append(
+            fullName,
+            job,
+        );
+
+        return list;
+    }
+
+    function createAddressInfo(person, container) {
         const address = person?.address;
 
         const street = CVBuilder.createItemDOM(`street`, `${address?.street.number} ${address?.street.name}`);
@@ -43,16 +54,14 @@ const PageCreation = (function () {
         const phone = CVBuilder.createItemDOM(`phone`, person?.phoneNumber);
         const email = CVBuilder.createItemDOM(`email`, person?.email);
 
-        list.append(
-            fullName,
-            job,
+        container.append(
             street,
             cityAndState,
             phone,
             email,
         );
 
-        return list;
+        return container;
     }
 
     function createSkills(person) {
