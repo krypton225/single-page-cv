@@ -54,11 +54,11 @@ const PageCreation = (function () {
         return list;
     }
 
-    function createSkills(personObject) {
+    function createSkills(person) {
         const skillsContainer = CVBuilder.createContainerDOM(`skills u-my-1`, `skills`);
         const skillsTitle = CVBuilder.createSectionTitle(`skills`, `person-skills-title`, `title-level-1`);
         const allSkills = document.createElement(`p`);
-        allSkills.textContent = CVBuilder.addSeparatedItems(personObject?.skills);
+        allSkills.textContent = CVBuilder.addSeparatedItems(person?.skills);
 
         skillsContainer.append(
             skillsTitle,
