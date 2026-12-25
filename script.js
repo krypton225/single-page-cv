@@ -59,7 +59,7 @@ const CVBuilder = (function () {
         experience: [
             {
                 name: `Current Company`,
-                location: `Current Company Location`,
+                location: `Location 1`,
                 jobTitle: `UI Developer`,
                 duration: {
                     from: `Mar. 2023`,
@@ -72,7 +72,7 @@ const CVBuilder = (function () {
             },
             {
                 name: `First Company`,
-                location: `First Company Location`,
+                location: `Location 2`,
                 jobTitle: `UI Developer`,
                 duration: {
                     from: `Jan. 2020`,
@@ -138,11 +138,12 @@ const CVBuilder = (function () {
         return personJob;
     }
 
-    function createListDOM(id = ``) {
+    function createListDOM(id = ``, hasRole = true, ...classes) {
         const list = document.createElement(`ul`);
 
-        list.role = `list`;
+        list.role = hasRole ? `list` : ``;
         list.id = id;
+        list.classList.add(...classes);
 
         return list;
     }
@@ -221,6 +222,34 @@ for (let i = 0; i < person.social.length; i++) {
     allSocialLinks.insertAdjacentText(`afterbegin`, ` - `);
 }
 
+const experienceContainer = CVBuilder.createContainerDOM(`experience u-my-1`, `experience`);
+const experienceTitleLevel1 = CVBuilder.createSectionTitle(`experience`, `person-experience`, `title-level-1`);
+
+experienceContainer.append(experienceTitleLevel1);
+
+for (let i = 0; i < person.experience.length; i++) {
+    const current = person?.experience[i];
+
+    const experienceTitleLevel2 = CVBuilder.createSectionTitle(`${current?.name}, ${current?.location} - ${current?.jobTitle}`, `experience-${i}`, `title-level-2`);
+
+    const duration = document.createElement(`p`);
+    duration.textContent = `${current?.duration?.from} to ${current?.duration?.to}`;
+
+    const list = CVBuilder.createListDOM(`${current.name}-${i}`, false, `u-my-1`);
+
+    for (let j = 0; j < current.achievements.length; j++) {
+        const item = CVBuilder.createItemDOM(``, current.achievements[j]);
+
+        list.appendChild(item);
+    }
+
+    experienceContainer.append(
+        experienceTitleLevel2,
+        duration,
+        list,
+    );
+}
+
 list1.append(
     street,
     cityAndSt,
@@ -255,5 +284,6 @@ body.append(
     headerContainer,
     skillsContainer,
     educationContainer,
+    experienceContainer,
     acrossInternetContainer,
 );
