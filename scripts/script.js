@@ -55,17 +55,18 @@ const PageCreation = (function () {
     }
 
     function createSkills(person) {
-        const skillsContainer = CVBuilder.createContainerDOM(`skills u-my-1`, `skills`);
-        const skillsTitle = CVBuilder.createSectionTitle(`skills`, `person-skills-title`, `title-level-1`);
-        const allSkills = document.createElement(`p`);
-        allSkills.textContent = CVBuilder.addSeparatedItems(person?.skills);
+        const container = CVBuilder.createContainerDOM(`skills u-my-1`, `skills`);
+        const title = CVBuilder.createSectionTitle(`skills`, `person-skills-title`, `title-level-1`);
+        const arrayOfSkills = document.createElement(`p`);
+        
+        arrayOfSkills.textContent = CVBuilder.addSeparatedItems(person?.skills);
 
-        skillsContainer.append(
-            skillsTitle,
-            allSkills,
+        container.append(
+            title,
+            arrayOfSkills,
         );
 
-        return skillsContainer;
+        return container;
     }
 
     function createEducation(person) {
